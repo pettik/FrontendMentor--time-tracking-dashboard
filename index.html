@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jeremy Robson's time tracking dashboard. Explore daily, weekly, and monthly activity reports.">
+    <meta name="theme-color" content="#0f1424">
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+    <link rel="preload" href="./fonts/rubik-light.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+    <title>Frontend Mentor | Time tracking dashboard</title>
+  </head>
+  <body>
+    <main class="dashboard" aria-label="Time tracking dashboard">
+      <section class="profile" aria-labelledby="report-name">
+        <header class="profile__header">
+          <img class="profile__avatar" src="./images/image-jeremy.png" alt="" width="84" height="84">
+          <div class="profile__identity">
+            <p class="profile__caption">Report for</p>
+            <h1 id="report-name">Jeremy Robson</h1>
+          </div>
+        </header>
+        <div class="timeframes" role="group" aria-label="Report timeframe">
+          <button class="timeframe" type="button" data-timeframe="daily" aria-pressed="false" disabled>Daily</button>
+          <button class="timeframe" type="button" data-timeframe="weekly" aria-pressed="true" disabled>Weekly</button>
+          <button class="timeframe" type="button" data-timeframe="monthly" aria-pressed="false" disabled>Monthly</button>
+        </div>
+      </section>
+
+      <article class="activity activity--work" data-activity="work" aria-labelledby="work-title">
+        <div class="activity__content">
+          <header class="activity__header">
+            <h2 id="work-title">Work</h2>
+            <button class="activity__options" type="button" data-details="work" aria-label="View Work details" aria-haspopup="dialog" disabled><span class="ellipsis" aria-hidden="true"></span></button>
+          </header>
+          <div class="activity__stats">
+            <p class="activity__current">32hrs</p>
+            <p class="activity__previous">Last Week - 36hrs</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="activity activity--play" data-activity="play" aria-labelledby="play-title">
+        <div class="activity__content">
+          <header class="activity__header">
+            <h2 id="play-title">Play</h2>
+            <button class="activity__options" type="button" data-details="play" aria-label="View Play details" aria-haspopup="dialog" disabled><span class="ellipsis" aria-hidden="true"></span></button>
+          </header>
+          <div class="activity__stats">
+            <p class="activity__current">10hrs</p>
+            <p class="activity__previous">Last Week - 8hrs</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="activity activity--study" data-activity="study" aria-labelledby="study-title">
+        <div class="activity__content">
+          <header class="activity__header">
+            <h2 id="study-title">Study</h2>
+            <button class="activity__options" type="button" data-details="study" aria-label="View Study details" aria-haspopup="dialog" disabled><span class="ellipsis" aria-hidden="true"></span></button>
+          </header>
+          <div class="activity__stats">
+            <p class="activity__current">4hrs</p>
+            <p class="activity__previous">Last Week - 7hrs</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="activity activity--exercise" data-activity="exercise" aria-labelledby="exercise-title">
+        <div class="activity__content">
+          <header class="activity__header">
+            <h2 id="exercise-title">Exercise</h2>
+            <button class="activity__options" type="button" data-details="exercise" aria-label="View Exercise details" aria-haspopup="dialog" disabled><span class="ellipsis" aria-hidden="true"></span></button>
+          </header>
+          <div class="activity__stats">
+            <p class="activity__current">4hrs</p>
+            <p class="activity__previous">Last Week - 5hrs</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="activity activity--social" data-activity="social" aria-labelledby="social-title">
+        <div class="activity__content">
+          <header class="activity__header">
+            <h2 id="social-title">Social</h2>
+            <button class="activity__options" type="button" data-details="social" aria-label="View Social details" aria-haspopup="dialog" disabled><span class="ellipsis" aria-hidden="true"></span></button>
+          </header>
+          <div class="activity__stats">
+            <p class="activity__current">5hrs</p>
+            <p class="activity__previous">Last Week - 10hrs</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="activity activity--self-care" data-activity="self-care" aria-labelledby="self-care-title">
+        <div class="activity__content">
+          <header class="activity__header">
+            <h2 id="self-care-title">Self Care</h2>
+            <button class="activity__options" type="button" data-details="self-care" aria-label="View Self Care details" aria-haspopup="dialog" disabled><span class="ellipsis" aria-hidden="true"></span></button>
+          </header>
+          <div class="activity__stats">
+            <p class="activity__current">2hrs</p>
+            <p class="activity__previous">Last Week - 2hrs</p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <p class="sr-only" id="report-status" role="status" aria-atomic="true"></p>
+    <p class="load-error" id="load-error" role="alert" hidden>Activity data could not be loaded. Please refresh to try again.</p>
+    <noscript><p class="load-error">Enable JavaScript to switch between daily, weekly, and monthly reports. The weekly report is shown above.</p></noscript>
+
+    <dialog class="activity-dialog" aria-labelledby="details-title">
+      <div class="activity-dialog__header">
+        <h2 id="details-title">Activity details</h2>
+        <form method="dialog"><button class="activity-dialog__close" aria-label="Close activity details" autofocus>&times;</button></form>
+      </div>
+      <p class="activity-dialog__caption">Time breakdown for Jeremy Robson</p>
+      <table>
+        <caption class="sr-only">Current and previous hours for each timeframe</caption>
+        <thead><tr><th scope="col">Period</th><th scope="col">Current</th><th scope="col">Previous</th></tr></thead>
+        <tbody id="details-body"></tbody>
+      </table>
+    </dialog>
+  </body>
+</html>
