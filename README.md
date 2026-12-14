@@ -1,46 +1,46 @@
 # Time tracking dashboard
 
-Responzivní řešení výzvy [Time tracking dashboard na Frontend Mentor](https://www.frontendmentor.io/challenges/time-tracking-dashboard-UIQ7167Jw).
+A responsive solution to the [Time tracking dashboard challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/time-tracking-dashboard-UIQ7167Jw).
 
-![Náhled návrhu dashboardu](./preview.jpg)
+![Preview of the dashboard design](./preview.jpg)
 
-## První část projektu
+## Project features
 
-- Responzivní rozložení pomocí CSS Grid pro mobil, tablet a desktop.
-- Profil a šest aktivit podle dodaných grafických podkladů.
-- Přepínání Daily, Weekly a Monthly se statistikami z `data.json`.
-- Odpovídající popisky předchozího období a jednotné/množné číslo hodin.
-- Hover a viditelný focus, ovládání klávesnicí a oznámení změny období pro čtečky obrazovky.
-- Detail všech období aktivity přes tlačítko se třemi tečkami; zavření tlačítkem nebo klávesou Escape.
-- Lokální písmo Rubik ve třech řezech, bez externích požadavků při zobrazení stránky.
-- Výchozí týdenní přehled zůstává čitelný i bez JavaScriptu nebo při chybě načítání dat.
+- Responsive CSS Grid layout for mobile, tablet, and desktop.
+- Profile and six activity cards based on the provided design assets.
+- Daily, Weekly, and Monthly controls that update statistics from `data.json`.
+- Previous-period labels and correct singular and plural hour values.
+- Hover and visible focus states, keyboard controls, and period-change announcements for screen readers.
+- Activity details for every period through a three-dot button, with closing via a button or the Escape key.
+- Local Rubik font in three weights, with no external requests required to render the page.
+- The default weekly overview remains readable without JavaScript or if data loading fails.
 
-## Spuštění
+## Getting started
 
-Projekt používá čisté HTML, CSS a JavaScript bez sestavení a bez balíčků. V kořenové složce spusťte:
+The project uses plain HTML, CSS, and JavaScript, with no build step or packages. From the project root, run:
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Otevřete `http://127.0.0.1:8000`. Kvůli načítání JSON dat použijte lokální HTTP server; samotné otevření `index.html` přes `file://` přepínání období neumožní.
+Open `http://127.0.0.1:8000`. Use a local HTTP server because the period controls load JSON data; opening `index.html` directly through `file://` does not enable period switching.
 
-## Soubory
+## Files
 
-- `index.html` — sémantická struktura a výchozí týdenní přehled.
-- `styles.css` — barvy, typografie, Grid a responzivní styly.
-- `script.js` — načtení dat, změna období a dialog detailu.
-- `data.json` — dodané statistiky aktivit.
-- `images/` — dodané ikony a fotografie.
-- `fonts/` — Rubik a jeho licence SIL Open Font License.
-- `design/` — dodané referenční návrhy.
+- `index.html` — Semantic structure and the default weekly overview.
+- `styles.css` — Colors, typography, Grid, and responsive styles.
+- `script.js` — Data loading, period switching, and the detail dialog.
+- `data.json` — Supplied activity statistics.
+- `images/` — Supplied icons and photographs.
+- `fonts/` — Rubik and its SIL Open Font License.
+- `design/` — Supplied reference designs.
 
-## Ruční kontrola
+## Manual testing
 
-1. Porovnejte rozložení s návrhy při šířkách 1440 px a 375 px; ověřte také 320 px a tablet.
-2. Přepněte všechna období a porovnejte všech šest karet s `data.json`.
-3. Použijte Tab, Shift+Tab, Enter a mezerník. Otevřete detail aktivity a zavřete jej klávesou Escape; focus se má vrátit na původní tlačítko.
-4. Ověřte hover stavy karet a tlačítek i čitelnost po zvětšení stránky.
-5. Zablokujte požadavek na `data.json`: musí se zobrazit zpráva o chybě a zachovat výchozí týdenní přehled.
+1. Compare the layout with the designs at 1440 px and 375 px, and also verify 320 px and tablet widths.
+2. Switch through every period and compare all six cards with `data.json`.
+3. Use Tab, Shift+Tab, Enter, and the Spacebar. Open an activity detail and close it with Escape; focus should return to the original button.
+4. Check card and button hover states and readability when the page is zoomed.
+5. Block the `data.json` request: an error message should appear and the default weekly overview should remain visible.
 
-Návrh a podklady: Frontend Mentor. Písmo: Rubik, Google Fonts (SIL OFL 1.1).
+Design and assets: Frontend Mentor. Font: Rubik, Google Fonts (SIL OFL 1.1).
