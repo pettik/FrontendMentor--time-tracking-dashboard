@@ -37,6 +37,17 @@ Open `http://127.0.0.1:8000`. Use a local HTTP server because the period control
 
 ## Manual testing
 
+Automated browser checks passed in Microsoft Edge on December 15, 2026:
+
+- All six activities across all three periods match `data.json`, including previous-period labels and hour formatting.
+- All activity dialogs open and close, Escape restores focus, and period controls work with Enter and Space.
+- No horizontal or text overflow at viewport widths of 320, 375, 576, 768, 1024, 1120, 1121, 1280, 1440, and 1920 px.
+- Hover, visible keyboard focus, reduced motion, disabled JavaScript, and failed data loading were checked.
+- All three local font weights load with no failed requests or JavaScript errors.
+- A second review covered all three periods at 18 viewport widths and doubled browser text size. The profile caption and unselected period controls were slightly lightened to provide text contrast above 4.5:1.
+
+Desktop and mobile screenshots were also compared with the supplied reference designs. To repeat the manual checks:
+
 1. Compare the layout with the designs at 1440 px and 375 px, and also verify 320 px and tablet widths.
 2. Switch through every period and compare all six cards with `data.json`.
 3. Use Tab, Shift+Tab, Enter, and the Spacebar. Open an activity detail and close it with Escape; focus should return to the original button.

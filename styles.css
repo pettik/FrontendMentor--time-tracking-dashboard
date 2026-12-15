@@ -30,7 +30,8 @@
   --card: hsl(235, 46%, 20%);
   --card-hover: hsl(236, 41%, 34%);
   --profile: hsl(246, 80%, 60%);
-  --muted: hsl(235, 45%, 61%);
+  /* Lightened slightly from the supplied palette for readable controls. */
+  --muted: hsl(235, 45%, 66%);
   --pale: hsl(236, 100%, 87%);
   --white: hsl(0, 0%, 100%);
 }
@@ -42,13 +43,15 @@
 }
 
 body {
-  display: grid;
+  display: flex;
   min-width: 20rem;
   min-height: 100vh;
   min-height: 100svh;
   margin: 0;
   padding: 5.0625rem 1.5rem;
-  place-content: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   background: var(--page);
   color: var(--white);
 }
@@ -108,7 +111,7 @@ button:focus-visible {
 
 .profile__caption {
   margin-bottom: 0.25rem;
-  color: var(--pale);
+  color: hsl(236, 100%, 94%);
   font-size: 0.9375rem;
   line-height: 1.2;
 }
@@ -242,7 +245,7 @@ button:focus-visible {
 }
 
 .activity__stats {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
 }
 
 .activity__current {
@@ -352,7 +355,7 @@ button:focus-visible {
   text-align: left;
 }
 
-@media (max-width: 64rem) {
+@media (max-width: 70rem) {
   .dashboard {
     max-width: 48rem;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -377,9 +380,9 @@ button:focus-visible {
   }
 
   .timeframes {
-    padding: 0.8125rem 1.5rem;
-    flex-direction: row;
-    justify-content: space-around;
+    display: grid;
+    padding: 0.8125rem 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .timeframe {
@@ -430,7 +433,7 @@ button:focus-visible {
 
   .activity__stats {
     display: flex;
-    margin-top: 0;
+    margin-top: -0.25rem;
     justify-content: space-between;
     align-items: center;
     gap: 0.5rem;
