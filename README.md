@@ -2,6 +2,8 @@
 
 A responsive solution to the [Time tracking dashboard challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/time-tracking-dashboard-UIQ7167Jw).
 
+**Live demo:** [View the dashboard](https://pettik-time-tracker-dashboard.netlify.app/)
+
 ![Preview of the dashboard design](./preview.jpg)
 
 ## Project features
