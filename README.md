@@ -4,7 +4,26 @@ A responsive solution to the [Time tracking dashboard challenge on Frontend Ment
 
 **Live demo:** [View the dashboard](https://pettik-time-tracker-dashboard.netlify.app/)
 
-![Preview of the dashboard design](./preview.jpg)
+## Screenshots
+
+Screenshots of the finished solution, showing the default weekly report:
+
+### Desktop — 1440 px
+
+![Desktop screenshot of the finished dashboard, with the profile beside six activity cards in a three-column grid](./screenshots/desktop.png)
+
+### Mobile — 375 px
+
+<img src="./screenshots/mobile.png" alt="Mobile screenshot of the finished dashboard, with the profile and six activity cards stacked vertically" width="375">
+
+## Built with
+
+- Semantic HTML5 and the native `<dialog>` element.
+- CSS Grid for the dashboard, Flexbox for alignment, and media queries for responsive layouts.
+- CSS custom properties, local Rubik fonts, and SVG activity icons.
+- Vanilla JavaScript and the Fetch API to load and display local JSON data.
+- Accessible controls with `aria-pressed`, live announcements, visible focus, and reduced-motion support.
+- Netlify for the live deployment.
 
 ## Project features
 
@@ -36,6 +55,22 @@ Open `http://127.0.0.1:8000`. Use a local HTTP server because the period control
 - `images/` — Supplied icons and photographs.
 - `fonts/` — Rubik and its SIL Open Font License.
 - `design/` — Supplied reference designs.
+- `screenshots/` — Desktop and mobile captures of the finished solution.
+
+## What I learned
+
+The most useful layout challenge was making the profile span both activity rows on desktop, then moving it above the cards on smaller screens. CSS Grid keeps the reading order consistent while media queries change the number of columns. Testing the widths between the supplied designs was especially useful for checking that longer monthly values still fit.
+
+Loading `data.json` helped connect asynchronous data fetching with UI state. The period labels, selected button, and all six statistics update together, while the initial weekly report remains readable if the request fails. Disabling the controls until loading finishes prevents users from requesting a report before its data is ready.
+
+Accessibility checks also led to concrete improvements: clearer text contrast, keyboard focus indicators, announcements when the period changes, and focus returning to the trigger after a detail dialog closes. These checks became part of reviewing the implementation alongside its visual appearance.
+
+## Continued development
+
+- Save the selected period in `localStorage` so it can be restored on the next visit.
+- Validate the JSON structure before rendering and add a retry control for failed requests.
+- Add repeatable browser tests for period switching, dialog focus, and layout breakpoints to the repository.
+- Test with screen readers and additional browser engines to check accessibility and layout behavior beyond the current Edge checks.
 
 ## Manual testing
 
